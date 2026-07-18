@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold: #D4A24A;
+    --gold-dark: #B8853C;
+    --gold-light: #F4D485;
+    --blue: #2B5F7E;
+    --blue-dark: #1A3D52;
+    --blue-light: #4A8AB5;
+    --royal-blue: #1E4A65;
+    --cream: #F5F1E8;
+    --cream-dark: #EAE3D2;
+    --parchment: #FDFBF7;
+    --ink: #2C1810;
+    --ink-soft: #5C4D43;
+    --ink-light: #8B7D6B;
+    --border-gold: #D4A24A;
+    --shadow-soft: rgba(43, 95, 126, 0.15);
+    --pass: #2D5016;
+    --pass-bg: #E8F5E1;
+    --pass-border: #6B8E4E;
+    --fail: #8B3A3A;
+    --fail-bg: #F8E8E8;
+    --fail-border: #B85C5C;
+  }
+
+  *{ 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+  }
+
+  body{
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1A3D52 0%, #2B5F7E 50%, #4A8AB5 100%);
+    font-family: 'Crimson Text', Georgia, serif;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212, 162, 74, 0.03) 2px, rgba(212, 162, 74, 0.03) 4px),
+      radial-gradient(circle at 50% 50%, transparent 30%, rgba(212, 162, 74, 0.05) 100%);
+    pointer-events: none;
+  }
+
+  body::after {
+    content: "☦";
+    position: absolute;
+    font-size: 400px;
+    color: rgba(212, 162, 74, 0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 162, 74, 0.5)); }
+    50% { filter: drop-shadow(0 0 20px rgba(212, 162, 74, 0.8)); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  .frame{
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .orthodox-cross {
+    text-align: center;
+    margin-bottom: 20px;
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .orthodox-cross img {
+    max-width: 100%;
+    height: auto;
+    max-height: 180px;
+    filter: drop-shadow(0 4px 12px rgba(212, 162, 74, 0.4));
+  }
+
+  .masthead{
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  
+  .masthead .eyebrow{
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(212, 162, 74, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 1.5px solid var(--gold);
+    margin-bottom: 16px;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .masthead .eyebrow::before,
+  .masthead .eyebrow::after {
+    content: "✦";
+    font-size: 12px;
+    color: var(--gold);
+  }
+  
+  .masthead h1{
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 44px;
+    font-weight: 700;
+    margin: 16px 0;
+    letter-spacing: 0.02em;
+    color: var(--gold-light);
+    text-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(212, 162, 74, 0.3);
+    line-height: 1.3;
+  }
+  
+  .masthead .sub{
+    font-size: 16px;
+    color: var(--gold-light);
+    margin-top: 8px;
+    font-weight: 400;
+    font-style: italic;
+    opacity: 0.95;
+  }
+
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 20px;
+    margin: 16px 0;
+    letter-spacing: 0.5em;
+    opacity: 0.7;
+  }
+
+  .card{
+    background: linear-gradient(to bottom, var(--parchment), var(--cream));
+    border: 3px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 40px 36px;
+    box-shadow: 
+      0 4px 6px var(--shadow-soft),
+      0 10px 30px rgba(43, 95, 126, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, 
+      var(--blue-dark) 0%, 
+      var(--gold) 25%, 
+      var(--blue) 50%, 
+      var(--gold) 75%, 
+      var(--blue-dark) 100%
+    );
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid var(--gold);
+    opacity: 0.3;
+    pointer-events: none;
+    border-radius: 4px;
+  }
+
+  .corner-ornament {
+    position: absolute;
+    font-size: 24px;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+  .corner-ornament.top-left { top: 15px; left: 15px; }
+  .corner-ornament.top-right { top: 15px; right: 15px; }
+  .corner-ornament.bottom-left { bottom: 15px; left: 15px; }
+  .corner-ornament.bottom-right { bottom: 15px; right: 15px; }
+
+  label{
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue-dark);
+    margin-bottom: 10px;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .id-row{
+    display: flex;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  input#studentId{
+    flex: 1;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 14px 16px;
+    border: 2px solid var(--gold-dark);
+    border-radius: 6px;
+    background: var(--parchment);
+    color: var(--ink);
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  input#studentId:focus{
+    border-color: var(--blue);
+    background: #FFFFFF;
+    box-shadow: 
+      0 0 0 3px rgba(43, 95, 126, 0.15),
+      inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  input#studentId::placeholder{
+    color: var(--ink-light);
+    font-style: italic;
+  }
+
+  button#checkBtn{
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--parchment);
+    background: linear-gradient(180deg, var(--blue), var(--blue-dark));
+    border: 2px solid var(--gold-dark);
+    border-radius: 6px;
+    padding: 0 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  button#checkBtn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 162, 74, 0.3), transparent);
+    transition: left 0.6s ease;
+  }
+
+  button#checkBtn:hover {
+    background: linear-gradient(180deg, var(--blue-dark), var(--royal-blue));
+    transform: translateY(-2px);
+    box-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 0 20px rgba(212, 162, 74, 0.3);
+  }
+
+  button#checkBtn:hover::before {
+    left: 100%;
+  }
+  
+  button#checkBtn:active{ 
+    transform: translateY(0);
+  }
+  
+  button#checkBtn:disabled{
+    background: var(--ink-light);
+    border-color: var(--ink-light);
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.6;
+  }
+
+  .error-msg{
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--fail);
+    display: none;
+    padding: 12px 16px;
+    background: var(--fail-bg);
+    border-radius: 6px;
+    border-left: 4px solid var(--fail);
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* --- Result stub --- */
+  .stub{
+    margin-top: 28px;
+    display: none;
+    position: relative;
+    animation: slideIn 0.5s ease-out;
+    z-index: 2;
+  }
+
+  .stub-inner{
+    border: 2px dashed var(--gold-dark);
+    border-radius: 8px;
+    padding: 24px 22px 20px;
+    background: linear-gradient(135deg, var(--cream-dark) 0%, var(--parchment) 100%);
+    position: relative;
+    overflow: visible;
+  }
+
+  .stub-inner::before, .stub-inner::after{
+    content: "";
+    position: absolute;
+    width: 22px; 
+    height: 22px;
+    background: var(--cream);
+    border: 2px dashed var(--gold-dark);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .stub-inner::before{ left: -12px; }
+  .stub-inner::after{ right: -12px; }
+
+  .stub-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 15px;
+    color: var(--ink-soft);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-gold);
+  }
+  .stub-row:last-of-type{ border-bottom: none; }
+  .stub-row .label {
+    font-weight: 600;
+    font-family: 'EB Garamond', serif;
+    letter-spacing: 0.03em;
+  }
+  .stub-row .val{
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .stamp{
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    border: 3px solid currentColor;
+    border-radius: 4px;
+    font-family: 'EB Garamond', serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    animation: slideIn 0.6s ease-out 0.2s both;
+  }
+  .stamp.pass{ 
+    color: var(--pass); 
+    background: var(--pass-bg);
+    border-color: var(--pass-border);
+    box-shadow: 0 3px 10px rgba(45, 80, 22, 0.3);
+  }
+  .stamp.fail{ 
+    color: var(--fail); 
+    background: var(--fail-bg);
+    border-color: var(--fail-border);
+    box-shadow: 0 3px 10px rgba(139, 58, 58, 0.3);
+  }
+
+  .not-found{
+    margin-top: 28px;
+    display: none;
+    text-align: center;
+    padding: 32px 24px;
+    border: 2px solid var(--border-gold);
+    border-radius: 8px;
+    background: var(--cream-dark);
+    animation: slideIn 0.5s ease-out;
+    position: relative;
+    z-index: 2;
+  }
+  .not-found .glyph{ 
+    font-size: 56px;
+    margin-bottom: 12px;
+    opacity: 0.6;
+    display: none;
+  }
+  .not-found p{
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .not-found p strong{ 
+    color: var(--blue-dark);
+    font-weight: 700;
+  }
+
+  .footer-note{
+    text-align: center;
+    font-size: 14px;
+    color: var(--gold-light);
+    margin-top: 24px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'EB Garamond', serif;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-note::before,
+  .footer-note::after {
+    content: "☦";
+    font-size: 16px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 480px) {
+    .masthead h1 {
+      font-size: 36px;
+    }
+    
+    .card {
+      padding: 32px 24px;
+    }
+
+    .id-row {
+      flex-direction: column;
+    }
+
+    button#checkBtn {
+      width: 100%;
+      padding: 14px 28px;
+    }
+
+    body::after {
+      font-size: 250px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after { 
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="orthodox-cross">
+    <img src="logo.png" alt="Ethiopian Orthodox Church Logo">
+  </div>
+  
+  <div class="masthead">
+    <div class="eyebrow">የምስራቅ ሐረርጌ ሀገረ ስብከት የሰንበት ትምህርት ቤቶች አንድነት የ ስርአተ-ትምህርት ውጤት የሚታይበት ገጽ</div>
+    <h1>የፈተና ውጤቶች </h1>
+    <div class="sub">እግዚአብሔር በ ትምህርታችን ሁሉ ያግዘን ዘንድ ፍቃዱ ይሁን.... አሜን!</div>
+  </div>
+
+  <div class="ornament">✦ ◆ ✦</div>
+
+  <div class="card">
+    <span class="corner-ornament top-left">❦</span>
+    <span class="corner-ornament top-right">❦</span>
+    <span class="corner-ornament bottom-left">❦</span>
+    <span class="corner-ornament bottom-right">❦</span>
+
+    <label for="studentId">የተማሪ ID</label>
+    <form class="id-row" id="studentForm">
+      <input id="studentId" type="text" placeholder="ምሳሌ 6723/17" autocomplete="off" />
+      <button id="checkBtn" type="submit">አሳይ</button>
+    </form>
+    <div class="error-msg" id="errorMsg">ለመቀጠል ID ያስገቡ</div>
+
+    <!-- Result found -->
+    <div class="stub" id="stub">
+      <div class="stub-inner">
+        <div class="stub-row"><span class="label">የተማሪ ID</span><span class="val" id="rId"></span></div>
+        <div class="stub-row"><span class="label">የተማሪ ስም </span><span class="val" id="rName"></span></div>
+        <div class="stub-row"><span class="label">የመጨረሻ ውጤት</span><span class="val" id="rScore"></span></div>
+        <span class="stamp" id="rStamp"></span>
+      </div>
+    </div>
+
+    <!-- Not found -->
+    <div class="not-found" id="notFound">
+      <div class="glyph">✦</div>
+      <p>ባስገቡት Id ምንም መረጃ አልተመዘገበም <strong id="nfId"></strong><br>እባክዎ ትክክለኛውን ID እንደገና አስገብተው ይሞክሩ</p>
+    </div>
+  </div>
+
+  <div class="footer-note">በስመአብ ወወልድ ወመንፈስ ቅዱስ አሃዱ አምላክ አሜን </div>
+</div>
+
+<script>
+  // ---------------------------------------------------------------
+  // CONFIG: paste your deployed Google Apps Script Web App URL here.
+  // Leave as-is to preview with mock data.
+  // ---------------------------------------------------------------
+  const API_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+
+  const MOCK_DATA = {
+    "3337/17": { name: "Yeabsira", score: 88, status: "Pass" },
+    "1101/17": { name: "Bethel Tesfaye", score: 41, status: "Fail" }
+  };
+
+  const idInput   = document.getElementById('studentId');
+  const studentForm = document.getElementById('studentForm');
+  const btn       = document.getElementById('checkBtn');
+  const errorMsg  = document.getElementById('errorMsg');
+  const stub      = document.getElementById('stub');
+  const notFound  = document.getElementById('notFound');
+
+  function resetPanels(){
+    errorMsg.style.display = 'none';
+    stub.style.display = 'none';
+    notFound.style.display = 'none';
+  }
+
+  function showResult(data, id){
+    document.getElementById('rId').textContent = id;
+    document.getElementById('rName').textContent = data.name;
+    document.getElementById('rScore').textContent = data.score;
+    const stamp = document.getElementById('rStamp');
+    const passed = String(data.status).toLowerCase() === 'pass';
+    stamp.textContent = passed ? 'Pass' : 'Fail';
+    stamp.className = 'stamp ' + (passed ? 'pass' : 'fail');
+    stub.style.display = 'block';
+  }
+
+  function showNotFound(id){
+    document.getElementById('nfId').textContent = id;
+    notFound.style.display = 'block';
+  }
+
+  async function checkResult(event){
+    if (event) event.preventDefault();
+
+    const id = idInput.value.trim();
+    resetPanels();
+
+    if(!id){
+      errorMsg.textContent = 'ለመቀጠል ID ያስገቡ';
+      errorMsg.style.display = 'block';
+      idInput.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Checking...';
+
+    try{
+      if(API_URL.startsWith('PASTE_')){
+        await new Promise(r => setTimeout(r, 800));
+        const data = MOCK_DATA[id];
+        if(data) showResult(data, id);
+        else showNotFound(id);
+      } else {
+        const res = await fetch(`${API_URL}?id=${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if(data.found) showResult(data, id);
+        else showNotFound(id);
+      }
+    } catch(err){
+      errorMsg.textContent = '⚠️ Connection error. Please check your network and try again.';
+      errorMsg.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'አሳይ';
+    }
+  }
+
+  studentForm.addEventListener('submit', checkResult);
+  btn.addEventListener('click', checkResult);
+  idInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      checkResult();
+    }
+  });
+</script>
+
+</body>
+</html>
